@@ -6,7 +6,8 @@ subtitle:
 
 profile:
   align: right
-  image: profile_pic.jpg
+  image: profile_main.jpg
+  hover_image: profile_hover.jpg
   image_circular: true
   more_info: >
 
