@@ -1,0 +1,126 @@
+/*******************************************************************************
+ * Visual polish: subtle, theme-aware refinements (light + dark).
+ ******************************************************************************/
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--global-theme-color);
+  color: var(--global-bg-color);
+}
+
+// Body links: animated underline instead of abrupt colour change.
+article a:not(.btn):not(.abstract):not(.bibtex):not(.award),
+.post a:not(.btn):not(.abstract):not(.bibtex):not(.award) {
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition:
+    background-size 0.25s ease,
+    color 0.2s ease;
+
+  &:hover {
+    background-size: 100% 1px;
+    text-decoration: none;
+  }
+}
+
+// Page title: tighter tracking, accent bar under header.
+.post-header .post-title {
+  letter-spacing: -0.02em;
+}
+
+.post-header::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 3px;
+  margin-top: 0.75rem;
+  border-radius: 2px;
+  background: var(--global-theme-color);
+  opacity: 0.8;
+}
+
+// Section headings on home page.
+article h2 {
+  margin-top: 2rem;
+  letter-spacing: -0.01em;
+}
+
+// Profile picture: soft ring + lift on hover.
+.profile img.rounded-circle {
+  box-shadow:
+    // border drawn as shadow rings: real `border` would shrink img and desync hover canvas
+    0 0 0 4px var(--global-bg-color),
+    0 0 0 7px var(--global-theme-color),
+    0 8px 24px rgba(0, 0, 0, 0.12);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.profile picture:hover img.rounded-circle {
+  box-shadow:
+    0 0 0 4px var(--global-bg-color),
+    0 0 0 9px var(--global-theme-color),
+    0 12px 28px rgba(0, 0, 0, 0.16);
+}
+
+// Navbar: frosted glass.
+.navbar.fixed-top {
+  backdrop-filter: saturate(180%) blur(10px);
+  -webkit-backdrop-filter: saturate(180%) blur(10px);
+}
+
+// Publications: card-like rows with gentle hover.
+.publications ol.bibliography li {
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  margin-left: -0.75rem;
+  margin-right: -0.75rem;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: var(--global-card-bg-color);
+  }
+
+  .preview img {
+    border-radius: 6px;
+  }
+}
+
+// News table and social icons.
+.news table td {
+  padding-top: 0.4rem;
+  padding-bottom: 0.4rem;
+}
+
+.social .contact-icons a i {
+  transition:
+    transform 0.2s ease,
+    color 0.2s ease;
+}
+
+.social .contact-icons a:hover i {
+  transform: translateY(-3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
