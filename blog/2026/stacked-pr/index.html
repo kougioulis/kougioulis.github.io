@@ -1,0 +1,97 @@
+<!DOCTYPE html> <html> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> A guide to stacked PRs | Nikolas Kougioulis </title> <meta name="author" content="Nikolas Kougioulis"> <meta name="description" content="Facilitating code reviews with stacked pull requests"> <link rel="stylesheet" href="/assets/css/bootstrap.min.css?6cfe3450948a4590503d2a9cdf8e92ed"> <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/css/mdb.min.css" integrity="sha256-jpjYvU3G3N6nrrBwXJoVEYI/0zw8htfFnhT9ljN3JJw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="/assets/css/academicons.min.css?3a2c9593790c8dcbf71db3e9feed3ce2"> <link defer rel="stylesheet" href="/assets/css/scholar-icons.css?62b2ac103a88034e6882a5be5f3e2772"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%8C%B8&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?d41d8cd98f00b204e9800998ecf8427e"> <link rel="canonical" href="https://nkougioulis.com"> <script src="/assets/js/theme.js?9a0c749ec5240d9cda97bc72359a72c0"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> <script src="/assets/js/distillpub/template.v2.js"></script> <script src="/assets/js/distillpub/transforms.v2.js"></script> <script src="/assets/js/distillpub/overrides.js"></script> </head> <body> <d-front-matter> <script async type="text/json">
+      {
+            "title": "A guide to stacked PRs",
+            "description": "Facilitating code reviews with stacked pull requests",
+            "published": "December 02, 2026",
+            "authors": [
+              
+            ],
+            "katex": {
+              "delimiters": [
+                {
+                  "left": "$",
+                  "right": "$",
+                  "display": false
+                },
+                {
+                  "left": "$$",
+                  "right": "$$",
+                  "display": true
+                }
+              ]
+            }
+          }
+    </script> </d-front-matter> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Nikolas</span> Kougioulis </a> <button class="navbar-toggler collapsed ml-auto" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse text-right" id="navbarNav"> <ul class="navbar-nav ml-auto flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">Home </a> </li> <li class="nav-item active"> <a class="nav-link" href="/blog/">Blog </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">Publications &amp; Manuscripts </a> </li> <li class="nav-item "> <a class="nav-link" href="/teaching/">Teaching </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="toggle-container"> <button id="light-toggle" title="Change theme"> <i class="ti ti-sun-moon" id="light-toggle-system"></i> <i class="ti ti-moon-filled" id="light-toggle-dark"></i> <i class="ti ti-sun-filled" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="post distill"> <d-title> <h1>A guide to stacked PRs</h1> <p>Facilitating code reviews with stacked pull requests</p> </d-title> <d-article> <d-contents> <nav class="l-text figcaption"> <h3>Contents</h3> <div> <a href="#what-a-stack-looks-like">What a stack looks like</a> </div> <div> <a href="#building-the-stack">Building the stack</a> </div> <div> <a href="#applying-changes-somewhere-lower-in-the-stack">Applying changes somewhere lower in the stack</a> </div> </nav> </d-contents> <p>Large pull requests with thousands of modified lines are inherently hard to review: remaining open for days, skimmed over by reviewers instead of checked, and increasingly prone to conflicts as <code class="language-plaintext highlighter-rouge">main</code> moves forward in the history tree. GitHub’s <strong>stacked</strong> pull requests address this by splitting one big change into a chain of small PRs, each built on top of the previous one <d-cite key="github2026stacked"></d-cite>.</p> <p>Each PR shows only its own diff, so reviewers can go through them one at a time, bottom to top, while you keep working on your next batch of changes. If there is a way to develop features in a sequential manner, where the next set of changes depends on the previous, this approach becomes ideal.</p> <h2 id="what-a-stack-looks-like">What a stack looks like</h2> <p>Each branch in the stack starts from the branch directly below it, not from <code class="language-plaintext highlighter-rouge">main</code>. The following mermaid diagram shows this explicitly:</p> <pre><code class="language-mermaid">gitGraph TB:
+    commit id: "main1"
+    commit id: "main2"
+
+    branch "stack/a"
+    checkout "stack/a"
+    commit id: "a1"
+    commit id: "a2"
+
+    branch "stack/b"
+    checkout "stack/b"
+    commit id: "b1"
+
+    branch "stack/c"
+    checkout "stack/c"
+    commit id: "c1"
+    commit id: "c2"
+
+    checkout main
+    commit id: "main3"
+</code></pre> <p>The bottom branch of the stack (<code class="language-plaintext highlighter-rouge">stack/a</code>) directly targets <code class="language-plaintext highlighter-rouge">main</code>. Then, the second branch (<code class="language-plaintext highlighter-rouge">stack/b</code>) targets <code class="language-plaintext highlighter-rouge">stack/a</code>, the third (<code class="language-plaintext highlighter-rouge">stack/c</code>) targets <code class="language-plaintext highlighter-rouge">stack/b</code> and so on.</p> <h2 id="building-the-stack">Building the stack</h2> <aside><p>Building a stack is easier using the <a href="https://docs.github.com/en/pull-requests/get-started/stacked-prs-quickstart" rel="external nofollow noopener" target="_blank">GitHub CLI (<code>gh</code>) tool</a>. For completeness, we employ vanilla git commands.</p></aside> <p>The first step is to create each new branch directly from the current one, so the current branch becomes its base branch:</p> <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git checkout main
+git checkout <span class="nt">-b</span> stack/a
+git add <span class="nb">.</span> <span class="o">&amp;&amp;</span> git commit <span class="nt">-m</span> <span class="s2">"feat: add data model"</span>
+git push <span class="nt">-u</span> origin stack/a
+</code></pre></div></div> <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git checkout <span class="nt">-b</span> stack/b      <span class="c"># branches off stack/a</span>
+git add <span class="nb">.</span> <span class="o">&amp;&amp;</span> git commit <span class="nt">-m</span> <span class="s2">"feat: add API endpoints"</span>
+git push <span class="nt">-u</span> origin stack/b
+</code></pre></div></div> <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git checkout <span class="nt">-b</span> stack/c      <span class="c"># branches off stack/b</span>
+git add <span class="nb">.</span> <span class="o">&amp;&amp;</span> git commit <span class="nt">-m</span> <span class="s2">"feat: add UI"</span>
+git push <span class="nt">-u</span> origin stack/c
+</code></pre></div></div> <p>Then, GitHub offers the option to open the PRs as a stack, setting each PR’s base branch to the branch below it. For example, in this stack with three branches:</p> <ul> <li> <code class="language-plaintext highlighter-rouge">stack/a</code> → <code class="language-plaintext highlighter-rouge">main</code> </li> <li> <code class="language-plaintext highlighter-rouge">stack/b</code> → <code class="language-plaintext highlighter-rouge">stack/a</code> </li> <li> <code class="language-plaintext highlighter-rouge">stack/c</code> → <code class="language-plaintext highlighter-rouge">stack/b</code> </li> </ul> <p>See GitHub’s guide to <a href="https://docs.github.com/en/pull-requests/how-tos/stacked-pull-requests" rel="external nofollow noopener" target="_blank">stacked pull requests</a> for the details <d-cite key="github2026stacked"></d-cite>.</p> <h2 id="applying-changes-somewhere-lower-in-the-stack">Applying changes somewhere lower in the stack</h2> <p>Let’s say that review feedback lands on <code class="language-plaintext highlighter-rouge">stack/a</code>. Commit the fix there, then rebase every branch above it onto its new base, <strong>from the bottom up</strong>:</p> <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git checkout stack/a
+git add <span class="nb">.</span> <span class="o">&amp;&amp;</span> git commit <span class="nt">-m</span> <span class="s2">"fix: address review comments"</span>
+git push
+</code></pre></div></div> <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git checkout stack/b
+git rebase stack/a
+git push <span class="nt">--force-with-lease</span>
+</code></pre></div></div> <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git checkout stack/c
+git rebase stack/b
+git push <span class="nt">--force-with-lease</span>
+</code></pre></div></div> <p>Rebasing rewrites history, so a force push is needed in this case. Exactly the same idea works for updating from the main branch: rebase the bottom of the stack onto it and then work the way up. The same principle applies for merging.</p> <aside><p>Use <code>--force-with-lease</code> rather than <code>--force</code>, as it refuses to push if someone else has pushed to the branch since the last fetch, so work is not overwritten by accident.</p></aside> <aside><p><b>Tip:</b> with Git 2.38 or newer, a single rebase from the top branch moves every branch in the stack at once <d-cite key="git2026rebase"></d-cite>.</p></aside> <p>Or, in one go:</p> <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git checkout stack/c
+git rebase <span class="nt">--update-refs</span> origin/main
+git push <span class="nt">--force-with-lease</span> origin stack/a stack/b stack/c
+</code></pre></div></div> <br> <hr> <br> If you found this post useful, please cite this as: <blockquote> <p>Kougioulis, Nikolas (Dec 2026). A guide to stacked PRs. https://nkougioulis.com.</p> </blockquote> <p>or as a BibTeX entry:</p> <div class="language-bibtex highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nc">@article</span><span class="p">{</span><span class="nl">kougioulis2026a-guide-to-stacked-prs</span><span class="p">,</span>
+  <span class="na">title</span>   <span class="p">=</span> <span class="s">{A guide to stacked PRs}</span><span class="p">,</span>
+  <span class="na">author</span>  <span class="p">=</span> <span class="s">{Kougioulis, Nikolas}</span><span class="p">,</span>
+  <span class="na">year</span>    <span class="p">=</span> <span class="s">{2026}</span><span class="p">,</span>
+  <span class="na">month</span>   <span class="p">=</span> <span class="s">{Dec}</span><span class="p">,</span>
+  <span class="na">url</span>     <span class="p">=</span> <span class="s">{https://nkougioulis.com/blog/2026/stacked-pr/}</span>
+<span class="p">}</span>
+</code></pre></div></div> </d-article> <d-appendix> <d-footnote-list></d-footnote-list> <d-citation-list></d-citation-list> </d-appendix> <d-bibliography src="/assets/bibliography/2026-12-02.bib"></d-bibliography> <div id="giscus_thread" style="max-width: 880px; margin: 0 auto;"> <script>
+      let giscusTheme = determineComputedTheme();
+      let giscusAttributes = {
+        src: 'https://giscus.app/client.js',
+        'data-repo': 'kougioulis/kougioulis.github.io',
+        'data-repo-id': 'R_kgDONjWI1w',
+        'data-category': 'Comments',
+        'data-category-id': 'DIC_kwDONjWI184CoYp0',
+        'data-mapping': 'title',
+        'data-strict': '1',
+        'data-reactions-enabled': '1',
+        'data-emit-metadata': '0',
+        'data-input-position': 'bottom',
+        'data-theme': giscusTheme,
+        'data-lang': 'en',
+        crossorigin: 'anonymous',
+        async: '',
+      };
+
+      let giscusScript = document.createElement('script');
+      Object.entries(giscusAttributes).forEach(([key, value]) => giscusScript.setAttribute(key, value));
+      document.getElementById('giscus_thread').appendChild(giscusScript);
+    </script> <noscript>Please enable JavaScript to view the <a href="http://giscus.app/?ref_noscript" rel="external nofollow noopener" target="_blank">comments powered by giscus.</a> </noscript> </div> </div> <div class="text-center"> <img src="/assets/img/yfjfd.png" alt="Watercolored phoenix drawing" class="img-fluid" style="max-width: 100%; height: auto;"> </div> <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script> <script src="/assets/js/bootstrap.bundle.min.js"></script> <script src="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/js/mdb.min.js" integrity="sha256-NdbiivsvWt7VYCt6hYNT3h/th9vSTL4EDWeGs5SN3DA=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/mermaid@10.7.0/dist/mermaid.min.js" integrity="sha256-TtLOdUA8mstPoO6sGvHIGx2ceXrrX4KgIItO06XOn8A=" crossorigin="anonymous"></script> <script defer src="/assets/js/mermaid-setup.js?38ca0a0126f7328d2d9a46bad640931f" type="text/javascript"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/js/zoom.js?85ddb88934d28b74e78031fd54cf8308"></script> <script src="/assets/js/no_defer.js?2781658a0a2b13ed609542042a859126"></script> <script defer src="/assets/js/common.js?e0514a05c5c95ac1a93a8dfd5249b92e"></script> <script defer src="/assets/js/copy_code.js?12775fdf7f95e901d7119054556e495f" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?d9f17b6adc2311cbabd747f4538bb15f"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/js/mathjax-setup.js?70d799092f862ad98c7876aa47712e20"></script> <script defer src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6" crossorigin="anonymous"></script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-0FGKYMMNXZ"></script> <script defer src="/assets/js/google-analytics-setup.js?12374742c4b1801ba82226e617af7e2d"></script> <script defer src="/assets/js/progress-bar.js?2f30e0e6801ea8f5036fa66e1ab0a71a" type="text/javascript"></script> </body> </html>

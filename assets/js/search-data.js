@@ -37,7 +37,18 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/cv/";
           },
-        },{id: "post-beyond-prediction-why-causality-matters",
+        },{id: "post-a-guide-to-stacked-prs",
+      
+        title: "A guide to stacked PRs",
+      
+      description: "Facilitating code reviews with stacked pull requests",
+      section: "Posts",
+      handler: () => {
+        
+          window.location.href = "/blog/2026/stacked-pr/";
+        
+      },
+    },{id: "post-beyond-prediction-why-causality-matters",
       
         title: "Beyond Prediction: Why Causality Matters",
       
