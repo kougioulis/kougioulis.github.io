@@ -10,9 +10,13 @@
   html={https://link.springer.com/chapter/10.1007/978-3-032-37676-3_24},
   doi={10.1007/978-3-032-37676-3_24},
   pdf={https://arxiv.org/pdf/2602.18662v1},
+  code={https://github.com/kougioulis/LCM},
   bibtex_show={true},
   selected={true},
-  abbr={ECML}
+  abbr={ECML},
+  tldr={A causal discovery foundation model that discovers the causal graph from time-series data. Instead of fitting a new model/algorithm for every dataset like traditional temporal causal discovery methods (e.g. PCMCI, Dynotears), it runs in a single, efficient forward pass.},
+  highlights={Introduces Large Causal Models (LCMs) as efficient foundation models for temporal causal discovery, pre-trained across hundreds of thousands of datasets | Training mixes diverse synthetic generators with realistic ones, so models learn at scale and generalize beyond simple settings | Scales to more variables and deeper architectures without performance degradation seen in prior approaches | Competitive with or superior to classical and neural baselines, especially in out of distribution settings, with fast single-pass inference | Experiments and trained model weights are publicly available.},
+  abstract={Causal discovery for both cross-sectional and temporal data has traditionally followed a dataset-specific paradigm, where a new model is fitted for each individual dataset. Such an approach limits the potential of multi-dataset pretraining. The concept of large causal models (LCMs) envisions a class of pre-trained neural architectures specifically designed for temporal causal discovery. Prior approaches are constrained to small variable counts, degrade with larger inputs, and rely heavily on synthetic data, limiting generalization. We propose a principled framework for LCMs, combining diverse synthetic generators with realistic time-series datasets, allowing learning at scale. Extensive experiments on synthetic, semi-synthetic and realistic benchmarks show that LCMs scale effectively to higher variable counts and deeper architectures while maintaining strong performance. Trained models achieve competitive or superior accuracy compared to classical and neural baselines, particularly in out-of-distribution settings, while enabling fast, single-pass inference. Results demonstrate LCMs as a promising foundation-model paradigm for temporal causal discovery.}
 }
 
 @misc{gkorgkolis2025temporal,
@@ -26,9 +30,13 @@
       html={https://arxiv.org/html/2506.02084v1},
       pdf={https://arxiv.org/pdf/2506.02084},
       doi={10.48550/arXiv.2506.02084},
+      code={https://github.com/kougioulis/ACT},
       bibtex_show={true},
       selected={true},
-      abbr={arXiv}
+      abbr={arXiv},
+      tldr={Adversarial Causal Tuning (ACT) infers the causal model that reproduces at-best a real time-series dataset, yielding a causal digital twin simulating realistic data and what-if interventions.},
+      highlights={Addressed probabilistic causal digital twins: simulated data matching both the observational and interventional distributions of a real dataset | Unlike GANs and other non-causal generators, result is a causal model, supporting interventions, decision optimization, root-cause analysis and counterfactuals | Combines GAN-style discriminators with AutoML techniques to search over causal configurations, plus permutation testing to penalize model complexity | Multiple optimized discriminators prove essential for picking the right model and quantifying goodness-of-fit | Shows that current generative and causal simulators still fall short on real data: realistic temporal simulation remains open},
+      abstract={We address the problem of generating simulated, yet realistic, time-series data from a causal model with the same observational and interventional distributions as a given real dataset (probabilistic causal digital twin). While non-causal models (e.g., GANs) also strive to simulate realistic data, causal models are fundamentally more powerful, able to simulate the effect of interventions (what-if scenarios), optimize decisions, perform root-cause analysis, and counterfactual causal reasoning. We introduce the Adversarial Causal Tuning (ACT) methodology, which outputs the optimal causal model that fits the data, along with a quantification of the goodness-of-fit. The returned causal model can then be employed to simulate new data or to perform other causal reasoning tasks. ACT adopts ideas from Generative Adversarial Network training and AutoML to search for optimal causal pipelines and discriminators that detect deviations between the distributions of real and simulated data. It also adapts a permutation testing procedure from established causal tuning methods to penalize models for complexity. Through extensive experiments on real, semi-synthetic, and synthetic datasets, we show that (a) employing multiple optimized discriminators is paramount for selecting the optimal causal models and quantifying goodness-of-fit, (b) ACT selects the optimal causal model in synthetic datasets while avoiding overfitting, generating data indistinguishable from the true data distribution (c) all state-of-the-art generative and causal simulation methods, exhibit room for improvement in reproducing real data distributions; generating realistic temporal data is still an open research challenge.}
 }
 
 ---
@@ -40,9 +48,10 @@
 	month={11},
 	address={Heraklion, Greece},
 	school={University of Crete, Computer Science Department},
-	type={Master's Thesis},
-        bibtex_show={true},
-        abbr={MSc. Thesis}
+	type={Master's Dissertation},
+  bibtex_show={true},
+  abbr={MSc. Dissertation},
+  tldr={Master's dissertation behind the homonymous ECML PKDD paper: pre-trained Large Causal Models for discovering the causal graph of multivariate time series.}
 }
 
 ---
