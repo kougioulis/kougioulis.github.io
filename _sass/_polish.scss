@@ -82,7 +82,7 @@ article h2 {
 }
 
 // Publications: card-like rows with gentle hover.
-.publications ol.bibliography li {
+.publications ol.bibliography > li {
   border-radius: 8px;
   padding: 0.5rem 0.75rem;
   margin-left: -0.75rem;
@@ -122,5 +122,130 @@ article h2 {
   *::before,
   *::after {
     transition: none !important;
+  }
+}
+
+// Social icons: theme size of 4rem dwarfs the page; smaller and muted (theme already accents on hover).
+.social .contact-icons {
+  font-size: 2.25rem;
+
+  a {
+    margin: 0 0.35rem;
+  }
+
+  a i::before {
+    color: var(--global-text-color-light);
+  }
+}
+
+// Mobile: cap profile pic instead of full-width, keep news dates on one line.
+@media (max-width: 575.98px) {
+  .profile.float-right,
+  .profile.float-left {
+    max-width: 220px;
+    margin: 0 auto 1.5rem;
+    float: none !important; // beat Bootstrap .float-right !important
+  }
+
+  .news th {
+    white-space: nowrap;
+    padding-left: 0.75rem;
+  }
+}
+
+// Site credits line above footer drawing, on every page.
+.site-credits {
+  font-size: 0.8rem;
+  color: var(--global-text-color-light);
+  margin: 2rem auto 0.5rem;
+  padding: 0 1rem;
+}
+
+// Publication summary panel (bib `tldr` / `highlights` / `abstract`), toggled by the "Summary" button.
+.publications .abstract.hidden.open.pub-summary {
+  border: none;
+  margin-top: 0.75rem;
+  padding: 0.9rem 1.1rem;
+  border-left: 3px solid var(--global-theme-color) !important;
+  border-radius: 0 8px 8px 0;
+  background: var(--global-card-bg-color);
+  font-size: 0.92rem;
+  line-height: 1.55;
+
+  .pub-summary-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--global-theme-color);
+    margin-bottom: 0.3rem;
+  }
+
+  .pub-summary-tldr .pub-summary-label {
+    margin-right: 0.4rem;
+  }
+
+  ul {
+    padding-left: 1.1rem;
+    margin-bottom: 0.6rem;
+  }
+
+  li {
+    list-style: disc;
+    margin: 0 0 0.25rem;
+    padding: 0;
+    border-radius: 0;
+    text-align: left;
+    background: none;
+  }
+
+  details summary {
+    cursor: pointer;
+    display: list-item;
+  }
+
+  details p {
+    margin-top: 0.4rem;
+    color: var(--global-text-color-light);
+    text-align: justify;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+}
+
+// "Summary" toggle next to publication title.
+.publications .pub-summary-toggle {
+  margin-left: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  color: var(--global-theme-color) !important;
+  background: none !important; // skip animated-underline link style
+
+  &::before {
+    content: "▸ ";
+  }
+
+  &:hover {
+    text-decoration: underline !important;
+  }
+}
+
+.publications .row:has(.pub-summary.open) .pub-summary-toggle::before {
+  content: "▾ ";
+}
+
+// "Summary" toggle: on the title's first line, right-aligned across all entries.
+.publications .title.has-summary {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+
+  .pub-summary-toggle {
+    margin-left: auto; // pin to right edge so all toggles line up
+    flex-shrink: 0;
   }
 }
