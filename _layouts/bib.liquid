@@ -47,7 +47,13 @@
   <!-- Entry bib key -->
   <div id="{{ entry.key }}" class="{% if site.enable_publication_thumbnails %}col-sm-8{% else %}col-sm-10{% endif %}">
     <!-- Title -->
-    <div class="title">{{ entry.title }}</div>
+    <div class="title{% if entry.tldr or entry.highlights %} has-summary{% endif %}">
+      <span>{{ entry.title }}</span>
+      {% if entry.tldr or entry.highlights %}
+        {% comment %} toggles the summary panel; common.js handles a.abstract clicks {% endcomment %}
+        <a class="abstract pub-summary-toggle" role="button" tabindex="0">Summary</a>
+      {% endif %}
+    </div>
     <!-- Author -->
     <div class="author">
       {% assign author_array_size = entry.author_array | size %}
@@ -189,7 +195,7 @@
           {%- if entry.award_name %}{{ entry.award_name }}{% else %}Awarded{% endif -%}
         </a>
       {% endif %}
-      {% if entry.abstract %}
+      {% if entry.abstract and entry.tldr == nil and entry.highlights == nil %}
         <a class="abstract btn btn-sm z-depth-0" role="button">Abs</a>
       {% endif %}
       {% if entry.doi %}
@@ -343,7 +349,27 @@
       </div>
     {% endif %}
 
-    {% if entry.abstract %}
+    {% if entry.tldr or entry.highlights %}
+      <!-- Hidden summary panel: TLDR, main points (bib `highlights`, separated by `|`), full abstract -->
+      <div class="abstract hidden pub-summary">
+        {% if entry.tldr %}
+          <p class="pub-summary-tldr"><span class="pub-summary-label">TLDR</span> {{ entry.tldr }}</p>
+        {% endif %}
+        {% if entry.highlights %}
+          <p class="pub-summary-label">Main points</p>
+          <ul>
+            {% assign points = entry.highlights | split: '|' %}
+            {% for point in points %}<li>{{ point | strip }}</li>{% endfor %}
+          </ul>
+        {% endif %}
+        {% if entry.abstract %}
+          <details>
+            <summary class="pub-summary-label">Abstract</summary>
+            <p>{{ entry.abstract }}</p>
+          </details>
+        {% endif %}
+      </div>
+    {% elsif entry.abstract %}
       <!-- Hidden abstract block -->
       <div class="abstract hidden">
         <p>{{ entry.abstract }}</p>
