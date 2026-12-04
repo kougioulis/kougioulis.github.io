@@ -7,7 +7,10 @@ subtitle:
 profile:
   align: right
   image: profile_main.jpg
-  hover_image: profile_hover.jpg
+  pixelate:
+    reveal: profile_hover.jpg
+    blocks: 25 # blocks per side (lower = coarser)
+    leave_ms: 350 # fade-out smoothness (higher = slower)
   image_circular: true
   more_info: >
 

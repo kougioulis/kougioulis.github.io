@@ -31,11 +31,12 @@ layout: default
             include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
             cache_bust=true
           %}
-          {% if page.profile.hover_image %}
+          {% if page.profile.pixelate %}
             <script>
-              window.PROFILE_HOVER_SRC = '{{ page.profile.hover_image | prepend: 'assets/img/' | relative_url }}';
+              window.PROFILE_PIXELATE = {{ page.profile.pixelate | jsonify }};
+              PROFILE_PIXELATE.reveal = '{{ page.profile.pixelate.reveal | prepend: 'assets/img/' | relative_url }}';
             </script>
-            <script defer src="{{ '/assets/js/profile-hover.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+            <script defer src="{{ '/assets/js/pixelate-hover.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
           {% endif %}
         {% endif %}
         {% if page.profile.more_info %}
